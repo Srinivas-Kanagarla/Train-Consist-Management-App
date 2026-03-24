@@ -1,13 +1,20 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import java.util.ArrayList;
+import java.util.List;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public class Main {
+    public static void main(String[] args) {
+        // 1. Print Welcome Message
+        System.out.println("=== Train Consist Management App ===");
+
+        // 2. Initialize the Train Consist (Empty List)
+        // We use String to represent bogies for now (e.g., "Engine", "Coach")
+        List<String> trainConsist = new ArrayList<>();
+
+        // 3. Display Initial State
+        System.out.println("Status: Train initialized.");
+        System.out.println("Initial Bogie Count: " + trainConsist.size());
+
+        // 4. Placeholder for future flow
+        System.out.println("System ready for bogie assignment.");
     }
 }
