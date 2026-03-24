@@ -1,35 +1,38 @@
-import java.util.LinkedList;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 public class Main {
     public static void main(String[] args) {
-        // 1. Create a LinkedList for the consist
-        LinkedList<String> trainConsist = new LinkedList<>();
+        // 1. Create a LinkedHashSet to represent the train formation
+        Set<String> trainFormation = new LinkedHashSet<>();
 
-        // 2. Add initial bogies
-        // Requirement: Engine, Sleeper, AC, Cargo, Guard
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC");
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
+        System.out.println("=== Train Formation (LinkedHashSet) ===");
 
-        System.out.println("Initial Consist: " + trainConsist);
+        // 2. Attach bogies in a specific sequence
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
 
-        // 3. Insert a Pantry Car at position 2 (Index 2)
-        // This shifts the existing AC bogie and those after it
-        System.out.println("Action: Inserting 'Pantry Car' at position 2...");
-        trainConsist.add(2, "Pantry Car");
+        System.out.println("Current Formation: " + trainFormation);
 
-        // 4. Remove the first and last bogie
-        System.out.println("Action: Detaching first bogie (" + trainConsist.getFirst() + ")...");
-        trainConsist.removeFirst();
+        // 3. Attempt to attach a duplicate bogie (Sleeper)
+        System.out.println("\nAction: Attempting to re-attach 'Sleeper' bogie...");
+        boolean isAdded = trainFormation.add("Sleeper");
 
-        System.out.println("Action: Detaching last bogie (" + trainConsist.getLast() + ")...");
-        trainConsist.removeLast();
+        if (!isAdded) {
+            System.out.println("System: 'Sleeper' is already part of the consist. Duplicate ignored.");
+        }
 
-        // 5. Display the final ordered train consist
-        System.out.println("\n--- Final Ordered Train Consist ---");
-        System.out.println(trainConsist);
-        System.out.println("Total Bogies remaining: " + trainConsist.size());
+        // 4. Display final formation
+        // Notice: The order remains Engine -> Sleeper -> Cargo -> Guard
+        System.out.println("\n--- Final Train Formation Order ---");
+        int count = 1;
+        for (String bogie : trainFormation) {
+            System.out.println("Position " + count + ": " + bogie);
+            count++;
+        }
+
+        System.out.println("\nTotal Unique Bogies: " + trainFormation.size());
     }
 }
