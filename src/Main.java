@@ -3,18 +3,30 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        // 1. Print Welcome Message
-        System.out.println("=== Train Consist Management App ===");
+        // 1. Initialize the ArrayList for Passenger Bogies
+        List<String> passengerBogies = new ArrayList<>();
 
-        // 2. Initialize the Train Consist (Empty List)
-        // We use String to represent bogies for now (e.g., "Engine", "Coach")
-        List<String> trainConsist = new ArrayList<>();
+        // 2. Add Bogies: Sleeper, AC Chair, First Class
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
 
-        // 3. Display Initial State
-        System.out.println("Status: Train initialized.");
-        System.out.println("Initial Bogie Count: " + trainConsist.size());
+        System.out.println("Initial Train Consist: " + passengerBogies);
 
-        // 4. Placeholder for future flow
-        System.out.println("System ready for bogie assignment.");
+        // 3. Remove one bogie (e.g., AC Chair)
+        System.out.println("\nAction: Detaching 'AC Chair' bogie...");
+        passengerBogies.remove("AC Chair");
+
+        // 4. Use contains() to check for existence
+        System.out.println("Checking for 'Sleeper' bogie...");
+        if (passengerBogies.contains("Sleeper")) {
+            System.out.println("Result: Sleeper bogie is attached to the train.");
+        } else {
+            System.out.println("Result: Sleeper bogie not found.");
+        }
+
+        // 5. Print Final List State
+        System.out.println("\nFinal Train Consist: " + passengerBogies);
+        System.out.println("Total Bogie Count: " + passengerBogies.size());
     }
 }
