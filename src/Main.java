@@ -1,31 +1,35 @@
-import java.util.HashSet;
-import java.util.Set;
+import java.util.LinkedList;
 
 public class Main {
     public static void main(String[] args) {
-        // 1. Initialize the HashSet to track unique Bogie IDs
-        Set<String> bogieIds = new HashSet<>();
+        // 1. Create a LinkedList for the consist
+        LinkedList<String> trainConsist = new LinkedList<>();
 
-        System.out.println("=== Train Bogie ID Tracker ===");
+        // 2. Add initial bogies
+        // Requirement: Engine, Sleeper, AC, Cargo, Guard
+        trainConsist.add("Engine");
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC");
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard");
 
-        // 2. Adding unique IDs
-        bogieIds.add("B-101");
-        bogieIds.add("B-102");
-        bogieIds.add("B-103");
+        System.out.println("Initial Consist: " + trainConsist);
 
-        // 3. Attempting to add a duplicate ID
-        System.out.println("Action: Attempting to add duplicate ID 'B-101'...");
-        boolean isAdded = bogieIds.add("B-101");
+        // 3. Insert a Pantry Car at position 2 (Index 2)
+        // This shifts the existing AC bogie and those after it
+        System.out.println("Action: Inserting 'Pantry Car' at position 2...");
+        trainConsist.add(2, "Pantry Car");
 
-        if (!isAdded) {
-            System.out.println("System: Duplicate ID detected. 'B-101' was ignored.");
-        }
+        // 4. Remove the first and last bogie
+        System.out.println("Action: Detaching first bogie (" + trainConsist.getFirst() + ")...");
+        trainConsist.removeFirst();
 
-        // 4. Display the set of unique IDs
-        System.out.println("\nTotal Unique Bogies: " + bogieIds.size());
-        System.out.println("Registered Bogie IDs: " + bogieIds);
+        System.out.println("Action: Detaching last bogie (" + trainConsist.getLast() + ")...");
+        trainConsist.removeLast();
 
-        // Note: The order in the output might differ from the insertion order
-        System.out.println("\nStatus: Uniqueness constraints enforced.");
+        // 5. Display the final ordered train consist
+        System.out.println("\n--- Final Ordered Train Consist ---");
+        System.out.println(trainConsist);
+        System.out.println("Total Bogies remaining: " + trainConsist.size());
     }
 }
